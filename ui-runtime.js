@@ -100,7 +100,7 @@ out.performanceMode = normPerfMode(out.performanceMode);
 out.homeLayout = out.homeMode = pickOf(out.homeLayout ?? out.homeMode, 'classic|off', 'studio');
 out.ambientIntensity = String(out.ambientIntensity ?? '100');
 for (const [k, s, d] of [
-['palette', 'host|obsidian|warm|emerald', 'obsidian'], ['motionLevel', 'off|subtle|standard|ultra', 'ultra'],
+['palette', 'host|obsidian|warm|emerald', 'emerald'], ['motionLevel', 'off|subtle|standard|ultra', 'ultra'],
 ['targetFps', '60|120|180|native', '180'], ['telemetryModule', 'on|off', 'auto'],
 ['effortSliderModule', 'on|off', 'auto'], ['hostLocalization', 'on|off', 'auto'],
 ['thoughtTranslate', 'machine|ai', 'off'], ['accentTone', 'follow|cobalt|iris|amber|mono', 'follow'],
@@ -282,7 +282,7 @@ if (['theme-dark', 'dark', 'dark-theme'].some((c) => l.contains(c))) return true
 return true;
 };
 
-const getEffectivePalette = () => pickOf(cfg.palette === 'claude' ? 'warm' : cfg.palette, 'obsidian|warm|emerald|host', 'obsidian');
+const getEffectivePalette = () => pickOf(cfg.palette === 'claude' ? 'warm' : cfg.palette, 'obsidian|warm|emerald|host', 'emerald');
 const getLightPreset = () => (cfg.lightPreset === 'alabaster' ? 'alabaster' : 'crystal');
 const getMotionLevel = () => pickOf(cfg.motionLevel, 'off|subtle|standard|ultra', 'ultra');
 const syncBlurCss = (h) => h && tA(h, 'data-ag-cs-blur-p', normPerfMode(cfg.performanceMode) === 'performance' && (ha(h, BLUR_ATTR) || ha(h, 'data-ag-pp-open')));

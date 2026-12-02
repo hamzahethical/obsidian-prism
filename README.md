@@ -2,9 +2,9 @@
 
 <img src="assets/logo.svg" width="96" height="96" alt="Obsidian Prism Logo" />
 
-# Obsidian Prism
+# Emerald Prism
 
-**A native optical UI suite for Google Antigravity**
+**A custom Emerald Night & Favorite Theme optical UI suite for Google Antigravity**
 
 **English (Current)** | [简体中文](./docs/README.zh-CN.md)
 

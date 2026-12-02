@@ -141,7 +141,7 @@
   const S_STR = O.freeze({ type: 'string', default: '', maxLength: 160 });
 
   const PRISM_SETTINGS_SCHEMA = O.freeze({
-    palette: mkSp(['obsidian', 'host', 'warm', 'emerald'], null, { claude: 'warm' }),
+    palette: mkSp(['emerald', 'obsidian', 'host', 'warm'], 'emerald', { claude: 'warm' }),
     lightPreset: mkSp(['crystal', 'alabaster']),
     favoriteTheme: S_STR,
     darkAuraStyle: mkSp(['prism', 'neon'], 'prism'),
