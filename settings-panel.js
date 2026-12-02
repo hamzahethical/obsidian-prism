@@ -143,6 +143,7 @@
   const PRISM_SETTINGS_SCHEMA = O.freeze({
     palette: mkSp(['obsidian', 'host', 'warm'], null, { claude: 'warm' }),
     lightPreset: mkSp(['crystal', 'alabaster']),
+    favoriteTheme: S_STR,
     darkAuraStyle: mkSp(['prism', 'neon'], 'prism'),
     accentTone: mkSp(['follow', 'cobalt', 'iris', 'amber', 'mono']),
     cornerStyle: mkSp(['sharp', 'balanced', 'soft'], 'balanced'),

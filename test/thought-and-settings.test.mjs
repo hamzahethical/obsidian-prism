@@ -440,7 +440,7 @@ test('mountOrSyncSettingsSection mounts all 27 settings (including omniModule, l
     await new Promise((r) => setTimeout(r, 25));
     assert.equal(clipboardWrites.length, 1);
     const exportedObj = JSON.parse(clipboardWrites[0]);
-    assert.equal(Object.keys(exportedObj.settings).length, 47);
+    assert.equal(Object.keys(exportedObj.settings).length, 48);
     assert.equal(exportedObj.settings.homeGlow, true);
     assert.equal(exportedObj.settings.darkAura, 'balanced');
     assert.equal(exportedObj.settings.darkAuraStyle, 'prism');
@@ -993,9 +993,9 @@ test('Channel 9 hot-reload destroys stale settings node (clearing thought handle
 test('settings-panel export/import/reset regression for ext-beta4 settings and periodicModelPicker 3-state roundtrip', () => {
   const { buildSanitizedConfigExport, validateImportedConfigJson, getDefaultSettingsPatch } = settingsPanel;
 
-  // 1. getDefaultSettingsPatch includes all 47 keys (ext-beta4 + periodicModelPicker 3-state) with exact defaults
+  // 1. getDefaultSettingsPatch includes all 48 keys (ext-beta4 + favoriteTheme + periodicModelPicker 3-state) with exact defaults
   const defaults = getDefaultSettingsPatch();
-  assert.equal(Object.keys(defaults).length, 47);
+  assert.equal(Object.keys(defaults).length, 48);
   assert.equal(defaults.telemetryQuotaMode, 'compact');
   assert.equal(defaults.projectPartitions, 'off');
   assert.equal(defaults.performanceMode, 'balanced');
@@ -1275,5 +1275,79 @@ test('mountOrSyncSettingsSection mounts via Turkish Görünüm fallback and prio
     globalThis.document = prevDoc;
     globalThis.window = prevWin;
     globalThis.localStorage = prevStorage;
+  }
+});
+
+test('Favorite Theme saves current theme, persists across remount, and restores on click', () => {
+  const settingsExtBeta4 = require('../src/runtime/settings-ext-beta4.js');
+  const prevDoc = globalThis.document;
+  const prevWin = globalThis.window;
+  const prevStorage = globalThis.localStorage;
+  const prevExt = globalThis.__agPrismSettingsExtBeta4;
+  try {
+    globalThis.__agPrismSettingsExtBeta4 = settingsExtBeta4;
+    const state = {
+      ...settingsPanel.getDefaultSettingsPatch(),
+      language: 'en',
+      palette: 'obsidian',
+      lightPreset: 'crystal',
+      accentTone: 'iris',
+      darkAuraStyle: 'neon',
+    };
+
+    const mountPanel = () => {
+      const { doc, win, storage } = createMockDomEnv('dark');
+      win.__agPrismSettingsExtBeta4 = settingsExtBeta4;
+      globalThis.document = doc;
+      globalThis.window = win;
+      globalThis.localStorage = storage;
+      settingsPanel.mountOrSyncSettingsSection({
+        version: '1.0.9-beta.2',
+        getLang: () => 'en',
+        uiText: (l) => i18nLocales.getUiStrings(l),
+        isZh: () => false,
+        i18nCore,
+        formatSettingsSummary: () => 'en',
+        resolveSettingRowActiveValue: (k) => state[k],
+        isSettingButtonMatch: () => false,
+        saveSetting: (k, v) => { state[k] = v; },
+        saveSettingsBatch: (p) => Object.assign(state, p),
+        getThoughtTranslateMode: () => 'off',
+        handledGroupClicks: new WeakSet(),
+        runSettingsGroupGlide: () => {},
+        runGuardedMut: (fn) => fn(),
+      });
+      return doc;
+    };
+
+    // 1) Save current theme as favorite
+    const doc1 = mountPanel();
+    const saveBtn = doc1.querySelector('button[data-ag-cs-fav-save]');
+    assert.ok(saveBtn, 'Save Current favorite button must exist');
+    saveBtn.click();
+    assert.equal(state.favoriteTheme, 'obsidian:crystal:iris:neon');
+
+    // 2) Switch to a different theme and remount (simulating restart)
+    state.palette = 'warm';
+    state.lightPreset = 'alabaster';
+    state.accentTone = 'amber';
+    state.darkAuraStyle = 'prism';
+
+    const doc2 = mountPanel();
+    const applyBtn = doc2.querySelector('button[data-ag-cs-fav-apply]');
+    assert.ok(applyBtn, 'Apply Favorite button must exist');
+    assert.equal(applyBtn.disabled, false);
+    applyBtn.click();
+
+    // 3) Verify saved favorite theme is restored
+    assert.equal(state.palette, 'obsidian');
+    assert.equal(state.lightPreset, 'crystal');
+    assert.equal(state.accentTone, 'iris');
+    assert.equal(state.darkAuraStyle, 'neon');
+  } finally {
+    globalThis.document = prevDoc;
+    globalThis.window = prevWin;
+    globalThis.localStorage = prevStorage;
+    globalThis.__agPrismSettingsExtBeta4 = prevExt;
   }
 });

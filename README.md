@@ -69,6 +69,11 @@ Four dark & daylight themes · 2D Flat Periodic Model Picker (default) & 3D Mode
 | **Daylight Crystal** | `lightPreset: "crystal"` | `#E8EEF6` | `#F4F7FB` | Cool slate-blue sidebar paired with a bright workspace canvas |
 | **Warm Alabaster** | `lightPreset: "alabaster"` | `#EBE6DC` | `#F6F4EE` | Warm paper-tinted daylight palette with softer contrast |
 
+#### Favorite Theme (One-Click Save & Restore)
+Open **Settings → Appearance → Obsidian Prism** and use the **Favorite Theme** bar below Scene Presets:
+1. Choose your preferred palette, daylight preset, accent tone, and aura style, then click **Save Current** (persists to `favoriteTheme` in config across restarts).
+2. Switch to any other theme anytime, then click **Apply: &lt;palette&gt;** to restore your saved favorite in one click.
+
 ### 2. Optical Details: Context Vial · Effort Slider · Cut Crystal
 
 Click the vial to open the usage popover with context slices, 5-hour & weekly quota headroom. The effort slider lights up its starfield as you climb tiers, and Orchestrator appears as a cut-crystal bar.
