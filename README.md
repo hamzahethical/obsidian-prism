@@ -2,9 +2,9 @@
 
 <img src="assets/logo.svg" width="96" height="96" alt="Obsidian Prism Logo" />
 
-# Obsidian Prism
+# Emerald Prism
 
-**A native optical UI suite for Google Antigravity**
+**A custom Emerald Night & Favorite Theme optical UI suite for Google Antigravity**
 
 **English (Current)** | [简体中文](./docs/README.zh-CN.md)
 
@@ -66,8 +66,14 @@ Four dark & daylight themes · 2D Flat Periodic Model Picker (default) & 3D Mode
 | :--- | :--- | :--- | :--- | :--- |
 | **Obsidian Dark** | `palette: "obsidian"` | `#09090B` | `#0E0E11` | Cool dark slate palette tuned for high-contrast code reading |
 | **Warm Charcoal** | `palette: "warm"` | `#10100F` | `#141413` | Warm charcoal dark palette with reduced blue-light glare |
+| **Emerald Night** | `palette: "emerald"` | `#060A09` | `#0A120F` | Custom deep forest-slate palette with mint-emerald accents |
 | **Daylight Crystal** | `lightPreset: "crystal"` | `#E8EEF6` | `#F4F7FB` | Cool slate-blue sidebar paired with a bright workspace canvas |
 | **Warm Alabaster** | `lightPreset: "alabaster"` | `#EBE6DC` | `#F6F4EE` | Warm paper-tinted daylight palette with softer contrast |
+
+#### Favorite Theme (One-Click Save & Restore)
+Open **Settings → Appearance → Obsidian Prism** and use the **Favorite Theme** bar below Scene Presets:
+1. Choose your preferred palette, daylight preset, accent tone, and aura style, then click **Save Current** (persists to `favoriteTheme` in config across restarts).
+2. Switch to any other theme anytime, then click **Apply: &lt;palette&gt;** to restore your saved favorite in one click.
 
 ### 2. Optical Details: Context Vial · Effort Slider · Cut Crystal
 

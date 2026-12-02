@@ -26,6 +26,24 @@
     both: 'optQuotaBoth',
   });
   const CHAT_FONT_MODES = Object.freeze(['default', 'system-sans', 'noto-sans', 'inter', 'harmony', 'custom']);
+  const FAV_K = ['palette', 'lightPreset', 'accentTone', 'darkAuraStyle'];
+  const decFav = (r) => { const p = typeof r === 'string' ? r.split(':') : []; return p.length === 4 ? FAV_K.reduce((o, k, i) => ((o[k] = p[i]), o), {}) : null; };
+  function mkFav(rootEl, doc, ctx) {
+    let sb = qs(rootEl, 'button[data-ag-cs-fav-save]');
+    if (sb) return sb.parentElement.parentElement;
+    const td = qs(rootEl, '[data-ag-cs-topdeck="1"]');
+    if (!td) return null;
+    const row = mk(doc, 'div', 'ag-cs-preset-row');
+    sa(row, 'data-ag-cs-ext-owned', '1');
+    const pills = mk(doc, 'div', 'ag-cs-preset-pills');
+    const put = (p) => (ctx.saveSettingsBatch ? ctx.saveSettingsBatch(p) : Object.entries(p).forEach(([k, v]) => ctx.saveSetting?.(k, v)));
+    const mkB = (t, a, fn) => { const b = mk(doc, 'button', 'ag-cs-preset-btn', t); b.type = 'button'; sa(b, a, '1'); b.addEventListener('click', (e) => { e?.stopPropagation?.(); fn(); row.__extResync?.(); }); pills.appendChild(b); };
+    mkB('Save Current', 'data-ag-cs-fav-save', () => put({ favoriteTheme: FAV_K.map((k) => readLiveCfg(ctx, k, '')).join(':') }));
+    mkB('No Favorite', 'data-ag-cs-fav-apply', () => { const f = decFav(readLiveCfg(ctx, 'favoriteTheme', '')); if (f) put(f); });
+    row.appendChild(mk(doc, 'span', 'ag-cs-preset-label', 'Favorite Theme')); row.appendChild(pills);
+    td.appendChild(row);
+    return row;
+  }
   const CHAT_FONT_OPT_KEYS = Object.freeze({
     default: 'optChatFontDefault',
     'system-sans': 'optChatFontSystemSans',
@@ -510,9 +528,13 @@
     const telQuotaMode = readLiveCfg(ctx, 'telemetryQuotaMode', 'compact') === 'both' ? 'both' : 'compact';
     const rawPart = readLiveCfg(ctx, 'projectPartitions', 'off');
     const partOn = rawPart === 'on' || rawPart === true;
+    const favRaw = readLiveCfg(ctx, 'favoriteTheme', '') || '';
+    const favState = FAV_K.map((k) => readLiveCfg(ctx, k, '')).join(':');
 
-    const extSig = `${lang}|${perfMode}|${ignoreRm ? 1 : 0}|${motionOff ? 1 : 0}|${homeLayoutOff ? 1 : 0}|${homeGlow ? 1 : 0}|${chatFont}|${chatFontCustom}|${codeFont}|${codeFontCustom}|${telOff ? 1 : 0}|${telQuotaMode}|${partOn ? 1 : 0}`;
+    const extSig = `${lang}|${perfMode}|${ignoreRm ? 1 : 0}|${motionOff ? 1 : 0}|${homeLayoutOff ? 1 : 0}|${homeGlow ? 1 : 0}|${chatFont}|${chatFontCustom}|${codeFont}|${codeFontCustom}|${telOff ? 1 : 0}|${telQuotaMode}|${partOn ? 1 : 0}|${favRaw}|${favState}`;
     if (
+      rootEl.__extBeta4Sig === extSig &&
+      qs(rootEl, 'button[data-ag-cs-fav-save]') &&
       rootEl.__extBeta4Sig === extSig &&
       qs(rootEl, '[data-ag-cs-row="performanceMode"]') &&
       qs(rootEl, '[data-ag-cs-row="ignoreReducedMotion"]') &&
@@ -530,6 +552,14 @@
     runMut(() => {
       ensureStyle(doc);
       ensureLocalFontDatalist(doc, rootEl);
+      const favRow = mkFav(rootEl, doc, ctx);
+      if (favRow) {
+        favRow.__extResync = resyncNow;
+        const fv = decFav(favRaw), fm = Boolean(fv && favRaw === favState);
+        const fsB = qs(favRow, 'button[data-ag-cs-fav-save]'), faB = qs(favRow, 'button[data-ag-cs-fav-apply]');
+        if (fsB) sa(fsB, 'data-active', fm ? '1' : '0');
+        if (faB) { faB.disabled = !fv; sa(faB, 'data-active', fm ? '1' : '0'); faB.textContent = fv ? `Apply: ${fv.palette}` : 'No Favorite'; }
+      }
 
       // 0. 无损性能模式分段选择器（动效区顶部，不改写动效/波纹/宠物设置）
       const perfRow = ensurePerformanceModeRow(rootEl, doc, ctx);
