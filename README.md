@@ -66,6 +66,7 @@ Four dark & daylight themes · 2D Flat Periodic Model Picker (default) & 3D Mode
 | :--- | :--- | :--- | :--- | :--- |
 | **Obsidian Dark** | `palette: "obsidian"` | `#09090B` | `#0E0E11` | Cool dark slate palette tuned for high-contrast code reading |
 | **Warm Charcoal** | `palette: "warm"` | `#10100F` | `#141413` | Warm charcoal dark palette with reduced blue-light glare |
+| **Emerald Night** | `palette: "emerald"` | `#060A09` | `#0A120F` | Custom deep forest-slate palette with mint-emerald accents |
 | **Daylight Crystal** | `lightPreset: "crystal"` | `#E8EEF6` | `#F4F7FB` | Cool slate-blue sidebar paired with a bright workspace canvas |
 | **Warm Alabaster** | `lightPreset: "alabaster"` | `#EBE6DC` | `#F6F4EE` | Warm paper-tinted daylight palette with softer contrast |
 

@@ -1289,7 +1289,7 @@ test('Favorite Theme saves current theme, persists across remount, and restores 
     const state = {
       ...settingsPanel.getDefaultSettingsPatch(),
       language: 'en',
-      palette: 'obsidian',
+      palette: 'emerald',
       lightPreset: 'crystal',
       accentTone: 'iris',
       darkAuraStyle: 'neon',
@@ -1325,7 +1325,7 @@ test('Favorite Theme saves current theme, persists across remount, and restores 
     const saveBtn = doc1.querySelector('button[data-ag-cs-fav-save]');
     assert.ok(saveBtn, 'Save Current favorite button must exist');
     saveBtn.click();
-    assert.equal(state.favoriteTheme, 'obsidian:crystal:iris:neon');
+    assert.equal(state.favoriteTheme, 'emerald:crystal:iris:neon');
 
     // 2) Switch to a different theme and remount (simulating restart)
     state.palette = 'warm';
@@ -1340,7 +1340,7 @@ test('Favorite Theme saves current theme, persists across remount, and restores 
     applyBtn.click();
 
     // 3) Verify saved favorite theme is restored
-    assert.equal(state.palette, 'obsidian');
+    assert.equal(state.palette, 'emerald');
     assert.equal(state.lightPreset, 'crystal');
     assert.equal(state.accentTone, 'iris');
     assert.equal(state.darkAuraStyle, 'neon');
